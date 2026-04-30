@@ -1,0 +1,6 @@
+workdir/
+__pycache__/
+*.pyc
+.git/
+.venv/
+node_modules/

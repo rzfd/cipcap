@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ${HOME}/.claude:/root/.claude               # auth + credentials
+      - ${HOME}/.claude.json:/root/.claude.json     # CLI config file
+      - ./workdir:/app/workdir                      # downloads + outputs
+      - ./CLAUDE.md:/app/CLAUDE.md:ro               # live-edit AI behavior
+      - ./.claude:/app/.claude:ro                   # live-edit skills/agents
+    environment:
+      - HOME=/root
